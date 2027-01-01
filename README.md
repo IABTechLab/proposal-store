@@ -44,6 +44,20 @@ a person must approve.
 | **Proposal Store** | What will you be shown? |
 | **[OpenProposal](https://github.com/IABTechLab/OpenProposal)** | What are we agreeing? |
 
+## Use only what you need
+
+You don't have to run Proposal Store to be part of AAMP. Keep the system you have, and take the parts that help.
+
+| You want to | What you use | Where it stands |
+| :--- | :--- | :--- |
+| **Make your own product a store** that buyers' agents can deal with | The rules, not our code: [OpenProposal](https://github.com/IABTechLab/OpenProposal) for the deal, and [Buyer Passport](https://github.com/IABTechLab/buyer-passport) for who is asking | OpenProposal 1.0 is released. Buyer Passport is a working draft. The rules for the calls between an agent and a store are being written |
+| **Get orders** from publishers who run Proposal Store | One [adapter](ADAPTERS.md) for your order system, ad server, CRM or SSP | Ready to build. The [conformance kit](CONFORMANCE.md) checks it |
+| **Add a feature**, such as audiences, creative checks or your own agent | One [module](docs/guide.md#extending-it) | Ready to build. The same kit checks it |
+| **Reuse a piece of our code** in your product | Copy it. For example, [`passport.py`](src/proposal_store/passport.py) and [`errors.py`](src/proposal_store/errors.py) are enough to check a Buyer Passport | Apache 2.0. The pieces aren't separate packages |
+| **Start from nothing** | The whole store | Working draft |
+
+**For example,** a company with an order system has two ways in. It can write an adapter, so orders from any Proposal Store land in its system. Or it can follow the rules itself, so its own product is the store. It can do both.
+
 ## Try it
 
 You need Python 3.11+ and [uv](https://docs.astral.sh/uv/).
