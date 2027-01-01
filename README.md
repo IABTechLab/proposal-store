@@ -50,7 +50,7 @@ You don't have to run Proposal Store to be part of AAMP. Keep the system you hav
 
 | You want to | What you use | Where it stands |
 | :--- | :--- | :--- |
-| **Make your own product a store** that buyers' agents can deal with | The rules, not our code: [OpenProposal](https://github.com/IABTechLab/OpenProposal) for the deal, and [Buyer Passport](https://github.com/IABTechLab/buyer-passport) for who is asking | OpenProposal 1.0 is released. Buyer Passport is a working draft. The rules for the calls between an agent and a store are being written |
+| **Make your own product a store** that buyers' agents can deal with | The rules, not our code: the [AAMP protocol](https://github.com/IABTechLab/AAMP/blob/main/spec/aamp-3.0.md) for the calls between an agent and a store, [OpenProposal](https://github.com/IABTechLab/OpenProposal) for the deal and [Buyer Passport](https://github.com/IABTechLab/buyer-passport) for who is asking | OpenProposal 1.0 is released. The protocol and Buyer Passport are working drafts |
 | **Get orders** from publishers who run Proposal Store | One [adapter](ADAPTERS.md) for your order system, ad server, CRM or SSP | Ready to build. The [conformance kit](CONFORMANCE.md) checks it |
 | **Add a feature**, such as audiences, creative checks or your own agent | One [module](docs/guide.md#extending-it) | Ready to build. The same kit checks it |
 | **Reuse a piece of our code** in your product | Copy it. For example, [`passport.py`](src/proposal_store/passport.py) and [`errors.py`](src/proposal_store/errors.py) are enough to check a Buyer Passport | Apache 2.0. The pieces aren't separate packages |
