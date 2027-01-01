@@ -1,0 +1,20 @@
+name: Feature request
+description: Something the store should do that it doesn't.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need, and who for
+      description: The publisher, buyer or vendor, and what they're trying to do.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+  - type: textarea
+    id: spec
+    attributes:
+      label: Does it touch the OpenProposal object?
+      description: New or changed fields and rules belong in the OpenProposal spec repo first.

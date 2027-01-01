@@ -1,0 +1,2521 @@
+{
+  "_note": "Fictional publisher, buyers and rates for development and demos.",
+  "seller": {
+    "seller_id": "reg:harborstreet-media",
+    "seller_name": "Harbor Street Media",
+    "seller_domain": "harborstreet.example"
+  },
+  "buyers": [
+    {
+      "buyer_id": "buyer_alpha",
+      "name": "Agency Alpha",
+      "kind": "agency",
+      "domain": "agency-alpha.example",
+      "discount": 10,
+      "client_discounts": {"volt-motors": 15},
+      "advertisers": [
+        "volt-motors",
+        "northwind-bank"
+      ],
+      "advertiser_parties": {
+        "volt-motors": {"domain": "volt.example", "legal_name": "Volt Motors, Inc."},
+        "northwind-bank": {"domain": "northwind-bank.example", "legal_name": "Northwind Bank"}
+      }
+    },
+    {
+      "buyer_id": "buyer_brightline",
+      "name": "Brightline Buying Agent",
+      "kind": "agent",
+      "domain": "brightline.example",
+      "advertisers": [
+        "peak-hydration"
+      ],
+      "advertiser_parties": {
+        "peak-hydration": {"domain": "peak.example", "legal_name": "Peak Hydration Ltd"}
+      }
+    },
+    {
+      "buyer_id": "buyer_cobalt",
+      "name": "Cobalt Media",
+      "kind": "agency",
+      "domain": "cobalt.example",
+      "status": "pending"
+    }
+  ],
+  "accounts": {
+    "buyer_alpha": {
+      "msa_signed": true,
+      "credit_limit": 1000000,
+      "payment_terms": "net 60"
+    },
+    "buyer_brightline": {
+      "msa_signed": true,
+      "credit_limit": 150000,
+      "payment_terms": "net 30"
+    }
+  },
+  "routes": [
+    {
+      "route_id": "route_pubmatic",
+      "name": "PubMatic · Deals API",
+      "adapter": "deals_api",
+      "nodes": [
+        {
+          "domain": "pubmatic.com",
+          "role": "reseller",
+          "name": "PubMatic",
+          "hp": true
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "rule_id": "us-ut-alcohol",
+      "market": "US-UT",
+      "blocked_categories": [
+        "alcohol"
+      ],
+      "note": "State rule"
+    }
+  ],
+  "templates": [
+    {
+      "key": "markets",
+      "name": "Markets & Money · Q4 cross-channel",
+      "description": "## Reach investors and business owners where they read, watch and stream\n\nBusiness and personal-finance readers across display, in-stream video and the CTV news app, with weekday-heavy, high-income reach.\n\n- **Display** on the homepage and articles, **pre-roll** on market videos, and 15 or 30 second pods in the **CTV news app**\n- First-party investor audiences are in the base rate; more come from the Harbor Street audience catalog\n- Earnings weeks carry higher engagement\n- Best for financial services, B2B and automotive\n- Commit $150,000 and a brand lift study comes with it",
+      "offer_window": {
+        "start": "2026-10-01T00:00:00-04:00",
+        "end": "2027-02-01T00:00:00-05:00"
+      },
+      "sold_as": {
+        "mode": "separately",
+        "unlocks": [
+          {
+            "id": "spend-150k-brand-lift",
+            "threshold": {
+              "spend": {
+                "amount": 150000,
+                "currency": "USD"
+              }
+            },
+            "add_ons": [
+              "hs-brand-lift"
+            ]
+          }
+        ]
+      },
+      "case_studies": [
+        {
+          "id": "cs-2026-q2-broker",
+          "title": "Online broker lifts consideration among active investors",
+          "category": {
+            "taxonomy": "iab-ad-product",
+            "version": "2.0",
+            "id": "1351"
+          },
+          "audiences": [
+            {
+              "taxonomy": "iab-audience",
+              "version": "1.1",
+              "id": "538"
+            }
+          ],
+          "objective": "consideration",
+          "results": [
+            {
+              "metric": "brand_lift_consideration",
+              "value": 5.4,
+              "unit": "percentage_points",
+              "benchmark": 3.1
+            }
+          ],
+          "period": {
+            "start": "2026-04-01T00:00:00-04:00",
+            "end": "2026-07-01T00:00:00-04:00"
+          },
+          "channels": [
+            "display",
+            "video"
+          ],
+          "summary": "Display and pre-roll over one earnings season.",
+          "verification": {
+            "level": "third_party_measured",
+            "verifier": {
+              "domain": "examplemeasure.example",
+              "name": "Example Measurement"
+            }
+          },
+          "line_item_ids": [
+            "hs-display",
+            "hs-video"
+          ]
+        }
+      ],
+      "line_items": [
+        {
+          "line_item_id": "hs-display",
+          "name": "Display · Homepage and articles",
+          "channel": "display",
+          "properties": {
+            "available_from": {
+              "catalog": "harborstreet-media/properties",
+              "version": 1
+            },
+            "available": [
+              {
+                "id": "hs-web",
+                "name": "Harbor Street",
+                "seller_relationship": "owner",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "domain",
+                    "value": "harborstreet.example"
+                  }
+                ],
+                "content_languages": [
+                  "en-US"
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "52"
+                  },
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "391"
+                  }
+                ],
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1425"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1361"
+                    }
+                  ]
+                }
+              }
+            ],
+            "included": [
+              "hs-web"
+            ],
+            "max_select": 3,
+            "total_count": 5
+          },
+          "content_scope": {
+            "sections": [
+              "Homepage",
+              "Markets",
+              "Personal finance"
+            ]
+          },
+          "audiences": {
+            "available_from": {
+              "catalog": "harborstreet-media/audiences",
+              "version": 2
+            },
+            "available": [
+              {
+                "id": "hs:investors",
+                "name": "Active investors",
+                "provenance": "first_party",
+                "addressable_scale": 4200000,
+                "taxonomy_ref": {
+                  "taxonomy": "iab-audience",
+                  "version": "1.1",
+                  "id": "538"
+                }
+              },
+              {
+                "id": "hs:smb-owners",
+                "name": "Small-business owners",
+                "provenance": "modeled",
+                "addressable_scale": 2600000,
+                "taxonomy_ref": {
+                  "taxonomy": "iab-audience",
+                  "version": "1.1",
+                  "id": "276"
+                }
+              },
+              {
+                "id": "hs:cfo",
+                "name": "Finance leaders",
+                "provenance": "first_party",
+                "addressable_scale": 610000,
+                "taxonomy_ref": {
+                  "taxonomy": "iab-audience",
+                  "version": "1.1",
+                  "id": "270"
+                }
+              }
+            ],
+            "included": [
+              "hs:investors"
+            ],
+            "pricing": {
+              "hs:smb-owners": {
+                "delta_cpm": 3.0
+              },
+              "hs:cfo": {
+                "delta_cpm": 6.5
+              }
+            },
+            "max_select": 2
+          },
+          "geo": {
+            "allowed": [
+              {
+                "type": "country",
+                "values": [
+                  "US"
+                ]
+              }
+            ]
+          },
+          "formats": {
+            "available": [
+              "display/300x250",
+              "display/728x90",
+              "display/970x250"
+            ],
+            "included": [
+              "display/300x250",
+              "display/728x90"
+            ],
+            "pricing": {
+              "display/970x250": {
+                "delta_cpm": 3.0
+              }
+            }
+          },
+          "specs": [
+            {
+              "format": "display/300x250",
+              "registry_version": "2026.1",
+              "tighten": {
+                "max_file_kb": 120
+              }
+            }
+          ],
+          "creative_delivery": {
+            "method": "tag",
+            "secure_required": true,
+            "due": "2026-11-24T23:59:59-05:00",
+            "review": {
+              "sla": "P2D",
+              "revisions_allowed": 2
+            }
+          },
+          "pricing": [
+            {
+              "pricing_id": "cpm",
+              "cost_method": "CPM",
+              "gross_rate": 24.0,
+              "currency": "USD",
+              "agency_commission": 0.15,
+              "min_rate": 21.0
+            }
+          ],
+          "commitment": {
+            "bounds": [
+              {
+                "unit": "spend",
+                "min": 10000,
+                "max": 400000
+              }
+            ]
+          },
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-02-01T00:00:00-05:00"
+            }
+          },
+          "hold_terms": {
+            "available": true,
+            "duration": "P7D"
+          },
+          "guarantee": {
+            "delivery_type": "guaranteed",
+            "metrics": [
+              {
+                "metric": "viewable_rate",
+                "level": 0.7,
+                "direction": "at_least",
+                "measurement": "ias"
+              }
+            ],
+            "evaluation_period": "flight",
+            "makegood": {
+              "window": "P30D",
+              "type": "comparable_unit"
+            }
+          },
+          "measurement": {
+            "available": [
+              {
+                "id": "seller",
+                "measured_by": "seller",
+                "final_after": "P7D"
+              },
+              {
+                "id": "ias",
+                "measured_by": "ias.com",
+                "final_after": "P7D",
+                "discrepancy_threshold": 0.1
+              },
+              {
+                "id": "dv",
+                "measured_by": "doubleverify.com",
+                "final_after": "P7D",
+                "discrepancy_threshold": 0.1
+              }
+            ],
+            "included": [
+              "seller",
+              "ias"
+            ],
+            "invoiced_on": "seller"
+          },
+          "cancellation_policy": {
+            "available": [
+              {
+                "id": "14d",
+                "notice_duration": "P14D",
+                "max_share": 1.0,
+                "fees": [
+                  {
+                    "calculation": "none"
+                  }
+                ],
+                "notice_reference": "flight"
+              }
+            ],
+            "included": [
+              "14d"
+            ]
+          },
+          "exclusivity": {
+            "available": [
+              {
+                "id": "finance-page",
+                "scope": "category",
+                "categories": [
+                  {
+                    "taxonomy": "iab-ad-product",
+                    "version": "2.0",
+                    "id": "1335"
+                  }
+                ],
+                "separation": "page"
+              }
+            ],
+            "included": [],
+            "pricing": {
+              "finance-page": {
+                "delta_pct": 15
+              }
+            }
+          },
+          "transaction_mechanism": {
+            "available": [
+              "programmatic_guaranteed"
+            ],
+            "included": [
+              "programmatic_guaranteed"
+            ],
+            "max_select": 1
+          },
+          "reporting": {
+            "available": [
+              {
+                "id": "daily",
+                "report_type": "aggregate",
+                "cadence": "daily",
+                "delivery_method": "api"
+              },
+              {
+                "id": "final",
+                "report_type": "close_out"
+              },
+              {
+                "id": "logs",
+                "report_type": "log_level",
+                "cadence": "daily",
+                "delivery_method": "s3"
+              }
+            ],
+            "included": [
+              "daily",
+              "final"
+            ],
+            "pricing": {
+              "logs": {
+                "delta_flat": 2500
+              }
+            }
+          },
+          "billing": {
+            "invoice_period": "month",
+            "over_delivery": "not_billable"
+          },
+          "display": {
+            "environments": {
+              "available": [
+                "web_desktop",
+                "web_mobile"
+              ],
+              "included": [
+                "web_desktop",
+                "web_mobile"
+              ]
+            },
+            "device": {
+              "allowed": [
+                "desktop",
+                "mobile",
+                "tablet"
+              ]
+            },
+            "frequency_cap": {
+              "allowed": {
+                "basis": "device",
+                "count": {
+                  "max": 5
+                },
+                "period": "P1D"
+              }
+            },
+            "addressable_scale": 18000000,
+            "activation_route": {
+              "available": [
+                "publisher_side",
+                "clean_room"
+              ],
+              "included": [
+                "publisher_side"
+              ],
+              "pricing": {
+                "clean_room": {
+                  "delta_cpm": 1.5
+                }
+              }
+            }
+          },
+          "ext": {
+            "buyer_data": {
+              "segments_allowed": true,
+              "suppression_allowed": true,
+              "match_rate_expected": 0.6
+            }
+          },
+          "inventory_refs": [
+            "au-home-top",
+            "au-article-mrec"
+          ],
+          "capacity_units": 20000000,
+          "requestable_limits": {
+            "committed_metrics": {
+              "viewable_rate": {
+                "best": 0.75
+              }
+            },
+            "materials_due_latest": "2026-12-01"
+          }
+        },
+        {
+          "line_item_id": "hs-video",
+          "name": "Video · Markets pre-roll",
+          "channel": "video",
+          "properties": {
+            "available": [
+              {
+                "id": "hs-web",
+                "name": "Harbor Street",
+                "seller_relationship": "owner",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "domain",
+                    "value": "harborstreet.example"
+                  }
+                ],
+                "content_languages": [
+                  "en-US"
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "52"
+                  },
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "391"
+                  }
+                ],
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1425"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1361"
+                    }
+                  ]
+                }
+              }
+            ],
+            "included": [
+              "hs-web"
+            ]
+          },
+          "content_scope": {
+            "sections": [
+              "Markets",
+              "Earnings"
+            ],
+            "genres": [
+              {
+                "taxonomy": "iab-content",
+                "version": "3.1",
+                "id": "410"
+              }
+            ]
+          },
+          "audiences": {
+            "available_from": {
+              "catalog": "harborstreet-media/audiences",
+              "version": 2
+            },
+            "included": [
+              "hs:earnings-readers"
+            ],
+            "max_select": 1
+          },
+          "geo": {
+            "allowed": [
+              {
+                "type": "country",
+                "values": [
+                  "US"
+                ]
+              }
+            ]
+          },
+          "formats": {
+            "available": [
+              "video/15s",
+              "video/30s"
+            ],
+            "included": [
+              "video/15s"
+            ],
+            "pricing": {
+              "video/30s": {
+                "delta_cpm": 6.0
+              }
+            }
+          },
+          "creative_delivery": {
+            "method": "tag",
+            "secure_required": true,
+            "due": {
+              "before": "flight_start",
+              "by": "P5D",
+              "business_days": true
+            },
+            "review": {
+              "sla": "P2D",
+              "revisions_allowed": 2
+            }
+          },
+          "pricing": [
+            {
+              "pricing_id": "cpm",
+              "cost_method": "CPM",
+              "gross_rate": 38.0,
+              "currency": "USD",
+              "agency_commission": 0.15,
+              "min_rate": 33.0
+            }
+          ],
+          "commitment": {
+            "bounds": [
+              {
+                "unit": "spend",
+                "min": 15000,
+                "max": 250000
+              }
+            ]
+          },
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-02-01T00:00:00-05:00"
+            }
+          },
+          "hold_terms": {
+            "available": false
+          },
+          "guarantee": {
+            "delivery_type": "guaranteed",
+            "metrics": [
+              {
+                "metric": "completion_rate",
+                "level": 0.75,
+                "direction": "at_least",
+                "measurement": "seller"
+              }
+            ],
+            "evaluation_period": "flight",
+            "makegood": {
+              "window": "P30D",
+              "type": "comparable_unit"
+            }
+          },
+          "measurement": {
+            "available": [
+              {
+                "id": "seller",
+                "measured_by": "seller",
+                "final_after": "P7D"
+              },
+              {
+                "id": "ias",
+                "measured_by": "ias.com",
+                "final_after": "P7D",
+                "discrepancy_threshold": 0.1
+              },
+              {
+                "id": "dv",
+                "measured_by": "doubleverify.com",
+                "final_after": "P7D",
+                "discrepancy_threshold": 0.1
+              }
+            ],
+            "included": [
+              "seller",
+              "ias"
+            ],
+            "invoiced_on": "seller"
+          },
+          "cancellation_policy": {
+            "available": [
+              {
+                "id": "14d",
+                "notice_duration": "P14D",
+                "max_share": 1.0,
+                "fees": [
+                  {
+                    "calculation": "none"
+                  }
+                ],
+                "notice_reference": "flight"
+              }
+            ],
+            "included": [
+              "14d"
+            ]
+          },
+          "transaction_mechanism": {
+            "available": [
+              "programmatic_guaranteed"
+            ],
+            "included": [
+              "programmatic_guaranteed"
+            ],
+            "max_select": 1
+          },
+          "reporting": {
+            "available": [
+              {
+                "id": "daily",
+                "report_type": "aggregate",
+                "cadence": "daily",
+                "delivery_method": "api"
+              },
+              {
+                "id": "final",
+                "report_type": "close_out"
+              }
+            ],
+            "included": [
+              "daily",
+              "final"
+            ]
+          },
+          "billing": {
+            "invoice_period": "month",
+            "over_delivery": "not_billable"
+          },
+          "video": {
+            "placement": {
+              "plcmt": 1,
+              "skip": 0,
+              "playbackmethod": [
+                2
+              ]
+            },
+            "break_position": {
+              "available": [
+                {
+                  "id": "pre_roll",
+                  "startdelay": 0
+                },
+                {
+                  "id": "mid_roll",
+                  "startdelay": -1
+                }
+              ],
+              "included": [
+                "pre_roll"
+              ]
+            },
+            "environments": {
+              "available": [
+                "web_desktop",
+                "web_mobile"
+              ],
+              "included": [
+                "web_desktop",
+                "web_mobile"
+              ]
+            },
+            "device": {
+              "allowed": [
+                "desktop",
+                "mobile",
+                "tablet"
+              ]
+            },
+            "frequency_cap": {
+              "allowed": {
+                "basis": "device",
+                "count": {
+                  "max": 4
+                },
+                "period": "P1D"
+              }
+            },
+            "addressable_scale": 5200000,
+            "activation_route": {
+              "available": [
+                "publisher_side"
+              ],
+              "included": [
+                "publisher_side"
+              ]
+            },
+            "third_party_tags": {
+              "vast_versions": [
+                "4.1",
+                "4.2"
+              ]
+            },
+            "serving_mode": "client_side"
+          },
+          "inventory_refs": [
+            "au-markets-video"
+          ],
+          "capacity_units": 6000000
+        },
+        {
+          "line_item_id": "hs-ctv",
+          "name": "CTV · News app pods",
+          "channel": "ctv",
+          "properties": {
+            "available": [
+              {
+                "id": "hs-news-tv",
+                "name": "Harbor Street News TV",
+                "seller_relationship": "owner",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "app",
+                    "value": "hs-news-roku-1001",
+                    "store": "roku"
+                  },
+                  {
+                    "type": "app",
+                    "value": "hs-news-firetv-1001",
+                    "store": "amazon"
+                  }
+                ],
+                "content_languages": [
+                  "en-US"
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "52"
+                  }
+                ],
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1425"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1361"
+                    }
+                  ]
+                }
+              }
+            ],
+            "included": [
+              "hs-news-tv"
+            ]
+          },
+          "content_scope": {
+            "genres": [
+              {
+                "taxonomy": "iab-content",
+                "version": "3.1",
+                "id": "52"
+              }
+            ],
+            "rating_ceiling": {
+              "system": "us_tv",
+              "value": "TV-PG"
+            }
+          },
+          "audiences": {
+            "available_from": {
+              "catalog": "harborstreet-media/audiences",
+              "version": 2
+            },
+            "available": [
+              {
+                "id": "hs:investors",
+                "name": "Active investors",
+                "provenance": "first_party",
+                "addressable_scale": 4200000,
+                "taxonomy_ref": {
+                  "taxonomy": "iab-audience",
+                  "version": "1.1",
+                  "id": "538"
+                }
+              }
+            ],
+            "included": [
+              "hs:investors"
+            ],
+            "max_select": 2
+          },
+          "geo": {
+            "allowed": [
+              {
+                "type": "country",
+                "values": [
+                  "US"
+                ]
+              }
+            ]
+          },
+          "formats": {
+            "available": [
+              "ctv/15s",
+              "ctv/30s"
+            ],
+            "included": [
+              "ctv/15s"
+            ],
+            "pricing": {
+              "ctv/30s": {
+                "delta_cpm": 8.0
+              }
+            }
+          },
+          "creative_delivery": {
+            "method": "tag",
+            "secure_required": true,
+            "due": {
+              "before": "flight_start",
+              "by": "P7D",
+              "business_days": true
+            },
+            "review": {
+              "sla": "P3D",
+              "revisions_allowed": 2
+            }
+          },
+          "pricing": [
+            {
+              "pricing_id": "cpm",
+              "cost_method": "CPM",
+              "gross_rate": 52.0,
+              "currency": "USD",
+              "agency_commission": 0.15,
+              "min_rate": 46.0
+            }
+          ],
+          "commitment": {
+            "bounds": [
+              {
+                "unit": "spend",
+                "min": 20000,
+                "max": 300000
+              }
+            ]
+          },
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-02-01T00:00:00-05:00"
+            }
+          },
+          "hold_terms": {
+            "available": true,
+            "duration": "P14D"
+          },
+          "guarantee": {
+            "delivery_type": "guaranteed",
+            "metrics": [
+              {
+                "metric": "completion_rate",
+                "level": 0.95,
+                "direction": "at_least",
+                "measurement": "seller"
+              }
+            ],
+            "evaluation_period": "flight",
+            "makegood": {
+              "window": "P30D",
+              "type": "comparable_unit"
+            }
+          },
+          "measurement": {
+            "available": [
+              {
+                "id": "seller",
+                "measured_by": "seller",
+                "final_after": "P7D"
+              },
+              {
+                "id": "dv",
+                "measured_by": "doubleverify.com",
+                "final_after": "P7D",
+                "discrepancy_threshold": 0.1
+              }
+            ],
+            "included": [
+              "seller"
+            ],
+            "invoiced_on": "seller"
+          },
+          "cancellation_policy": {
+            "available": [
+              {
+                "id": "14d",
+                "notice_duration": "P14D",
+                "max_share": 1.0,
+                "fees": [
+                  {
+                    "calculation": "none"
+                  }
+                ],
+                "notice_reference": "flight"
+              }
+            ],
+            "included": [
+              "14d"
+            ]
+          },
+          "transaction_mechanism": {
+            "available": [
+              "programmatic_guaranteed"
+            ],
+            "included": [
+              "programmatic_guaranteed"
+            ],
+            "max_select": 1
+          },
+          "reporting": {
+            "available": [
+              {
+                "id": "daily",
+                "report_type": "aggregate",
+                "cadence": "daily",
+                "delivery_method": "api"
+              },
+              {
+                "id": "final",
+                "report_type": "close_out"
+              }
+            ],
+            "included": [
+              "daily",
+              "final"
+            ]
+          },
+          "billing": {
+            "invoice_period": "month",
+            "over_delivery": "not_billable"
+          },
+          "ctv": {
+            "placement": {
+              "plcmt": 1,
+              "skip": 0
+            },
+            "break_position": {
+              "available": [
+                {
+                  "id": "any_pod",
+                  "podseq": 0,
+                  "slotinpod": 0
+                },
+                {
+                  "id": "first_in_pod",
+                  "podseq": 0,
+                  "slotinpod": 1
+                }
+              ],
+              "included": [
+                "any_pod"
+              ],
+              "pricing": {
+                "first_in_pod": {
+                  "delta_pct": 10
+                }
+              },
+              "max_select": 1
+            },
+            "environments": {
+              "available": [
+                "ctv"
+              ],
+              "included": [
+                "ctv"
+              ]
+            },
+            "frequency_cap": {
+              "allowed": {
+                "basis": "household",
+                "count": {
+                  "max": 4
+                },
+                "period": "P1D"
+              }
+            },
+            "addressable_scale": 2400000,
+            "activation_route": {
+              "available": [
+                "publisher_side"
+              ],
+              "included": [
+                "publisher_side"
+              ]
+            },
+            "third_party_tags": {
+              "vast_versions": [
+                "4.1",
+                "4.2"
+              ]
+            },
+            "serving_mode": "ssai"
+          },
+          "inventory_refs": [
+            "au-ctv-news"
+          ],
+          "capacity_units": 3000000,
+          "requestable_limits": {
+            "committed_metrics": {
+              "completion_rate": {
+                "best": 0.97
+              }
+            }
+          }
+        },
+        {
+          "line_item_id": "hs-brand-lift",
+          "name": "Brand lift study",
+          "channel": "service",
+          "service": {
+            "type": "brand_lift",
+            "provider": {
+              "domain": "examplemeasure.example",
+              "name": "Example Measurement"
+            },
+            "deliverable": "report",
+            "delivered_by": "P45D",
+            "conditions": "At least $150,000 across the media lines",
+            "applies_to": [
+              "hs-display",
+              "hs-video",
+              "hs-ctv"
+            ]
+          },
+          "pricing": [
+            {
+              "pricing_id": "flat",
+              "cost_method": "FLAT",
+              "gross_rate": 0,
+              "currency": "USD"
+            }
+          ],
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-02-01T00:00:00-05:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio",
+      "name": "Weekend Listening · Podcast mid-roll",
+      "description": "## Mid-roll in the weekend's two biggest podcasts\n\nHost-read and produced spots across the weekend news and culture podcasts, inserted in new episodes.\n\n- Add a **host-read spot** and our producers write and record it\n- Best for consumer launches, beverages and retail",
+      "offer_window": {
+        "start": "2026-10-01T00:00:00-04:00",
+        "end": "2027-04-01T00:00:00-04:00"
+      },
+      "sold_as": {
+        "mode": "separately",
+        "unlocks": [
+          {
+            "id": "podcast-host-read",
+            "threshold": {
+              "lines": 1
+            },
+            "applies_to": [
+              "hs-podcast"
+            ],
+            "add_ons": [
+              "hs-host-read"
+            ]
+          }
+        ]
+      },
+      "line_items": [
+        {
+          "line_item_id": "hs-podcast",
+          "name": "Audio · Weekend podcast mid-roll",
+          "channel": "audio",
+          "medium": "podcast",
+          "properties": {
+            "available": [
+              {
+                "id": "hs-weekend-brief",
+                "name": "The Weekend Brief",
+                "seller_relationship": "owner",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "domain",
+                    "value": "harborstreet.example"
+                  }
+                ],
+                "content_languages": [
+                  "en-US"
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "52"
+                  }
+                ],
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1474"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "hs-culture-desk",
+                "name": "Culture Desk",
+                "seller_relationship": "owner",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "domain",
+                    "value": "harborstreet.example"
+                  }
+                ],
+                "content_languages": [
+                  "en-US"
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "iab-content",
+                    "version": "3.1",
+                    "id": "432"
+                  }
+                ],
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1474"
+                    }
+                  ]
+                }
+              }
+            ],
+            "included": [
+              "hs-weekend-brief",
+              "hs-culture-desk"
+            ]
+          },
+          "content_scope": {
+            "sections": [
+              "The Weekend Brief",
+              "Culture Desk"
+            ]
+          },
+          "geo": {
+            "allowed": [
+              {
+                "type": "country",
+                "values": [
+                  "US"
+                ]
+              }
+            ]
+          },
+          "formats": {
+            "available": [
+              "audio/30s",
+              "audio/host-read-60s"
+            ],
+            "included": [
+              "audio/30s"
+            ],
+            "pricing": {
+              "audio/host-read-60s": {
+                "delta_cpm": 9.0
+              }
+            }
+          },
+          "creative_delivery": {
+            "method": "upload",
+            "due": {
+              "before": "flight_start",
+              "by": "P10D",
+              "business_days": true
+            },
+            "review": {
+              "sla": "P3D",
+              "revisions_allowed": 1
+            }
+          },
+          "pricing": [
+            {
+              "pricing_id": "cpm",
+              "cost_method": "CPM",
+              "gross_rate": 28.0,
+              "currency": "USD",
+              "agency_commission": 0.15,
+              "min_rate": 24.0
+            }
+          ],
+          "commitment": {
+            "bounds": [
+              {
+                "unit": "spend",
+                "min": 5000,
+                "max": 120000
+              }
+            ]
+          },
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-04-01T00:00:00-05:00"
+            }
+          },
+          "guarantee": {
+            "delivery_type": "guaranteed",
+            "metrics": [
+              {
+                "metric": "completion_rate",
+                "level": 0.9,
+                "direction": "at_least",
+                "measurement": "seller"
+              }
+            ],
+            "evaluation_period": "flight",
+            "makegood": {
+              "window": "P30D",
+              "type": "comparable_unit"
+            }
+          },
+          "measurement": {
+            "available": [
+              {
+                "id": "seller",
+                "measured_by": "seller",
+                "final_after": "P7D"
+              }
+            ],
+            "included": [
+              "seller"
+            ],
+            "invoiced_on": "seller"
+          },
+          "cancellation_policy": {
+            "available": [
+              {
+                "id": "14d",
+                "notice_duration": "P14D",
+                "max_share": 1.0,
+                "fees": [
+                  {
+                    "calculation": "none"
+                  }
+                ],
+                "notice_reference": "flight"
+              }
+            ],
+            "included": [
+              "14d"
+            ]
+          },
+          "transaction_mechanism": {
+            "available": [
+              "programmatic_guaranteed",
+              "direct_io"
+            ],
+            "included": [
+              "programmatic_guaranteed"
+            ],
+            "max_select": 1
+          },
+          "reporting": {
+            "available": [
+              {
+                "id": "daily",
+                "report_type": "aggregate",
+                "cadence": "daily",
+                "delivery_method": "api"
+              },
+              {
+                "id": "final",
+                "report_type": "close_out"
+              }
+            ],
+            "included": [
+              "daily",
+              "final"
+            ]
+          },
+          "billing": {
+            "invoice_period": "month",
+            "over_delivery": "not_billable"
+          },
+          "audio": {
+            "placement": {
+              "feed": 3
+            },
+            "episodes": "new",
+            "break_position": {
+              "available": [
+                {
+                  "id": "mid_roll",
+                  "startdelay": -1
+                }
+              ],
+              "included": [
+                "mid_roll"
+              ]
+            },
+            "addressable_scale": 1600000,
+            "serving_mode": "dai"
+          },
+          "inventory_refs": [
+            "au-podcast-midroll"
+          ],
+          "capacity_units": 2000000
+        },
+        {
+          "line_item_id": "hs-host-read",
+          "name": "Host-read spot, written and recorded",
+          "channel": "service",
+          "service": {
+            "type": "creative_build",
+            "provider": {
+              "domain": "harborstreet.example",
+              "name": "Harbor Street Media"
+            },
+            "deliverable": "report",
+            "delivered_by": "2026-12-01T00:00:00-05:00",
+            "conditions": "Script approved 10 business days before the flight",
+            "applies_to": [
+              "hs-podcast"
+            ]
+          },
+          "pricing": [
+            {
+              "pricing_id": "flat",
+              "cost_method": "FLAT",
+              "gross_rate": 6000,
+              "currency": "USD"
+            }
+          ],
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-04-01T00:00:00-05:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "screens",
+      "name": "City Screens · Transit loop",
+      "description": "## 240 screens on New York's commute\n\nDigital screens in bus shelters and on subway platforms, with 15-second spots in a 60-second loop.\n\n- Every play is logged, with display captures each week\n- Best for local retail, entertainment and travel",
+      "offer_window": {
+        "start": "2026-10-01T00:00:00-04:00",
+        "end": "2027-03-01T00:00:00-05:00"
+      },
+      "approval_required": true,
+      "line_items": [
+        {
+          "line_item_id": "hs-transit",
+          "name": "OOH · Transit shelter loop",
+          "channel": "ooh",
+          "medium": "digital",
+          "properties": {
+            "available": [
+              {
+                "id": "hs-nyc-shelters",
+                "name": "Bus shelter screens, New York",
+                "seller_relationship": "direct",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "venue",
+                    "value": "hs-nyc-shelters",
+                    "registry": "harborstreet.example"
+                  }
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "dooh-venue",
+                    "version": "1.2",
+                    "id": "303"
+                  }
+                ],
+                "location": {
+                  "country": "USA",
+                  "region": "NY",
+                  "city": "New York"
+                },
+                "units": 160,
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1002"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1544"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1474"
+                    }
+                  ],
+                  "notes": "Transit authority rules"
+                }
+              },
+              {
+                "id": "hs-nyc-platforms",
+                "name": "Subway platform screens, New York",
+                "seller_relationship": "direct",
+                "child_audience": "general",
+                "ids": [
+                  {
+                    "type": "venue",
+                    "value": "hs-nyc-platforms",
+                    "registry": "harborstreet.example"
+                  }
+                ],
+                "content_categories": [
+                  {
+                    "taxonomy": "dooh-venue",
+                    "version": "1.2",
+                    "id": "10502"
+                  }
+                ],
+                "location": {
+                  "country": "USA",
+                  "region": "NY",
+                  "city": "New York"
+                },
+                "units": 80,
+                "ad_policy": {
+                  "prohibited_categories": [
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1002"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1544"
+                    },
+                    {
+                      "taxonomy": "iab-ad-product",
+                      "version": "2.0",
+                      "id": "1474"
+                    }
+                  ],
+                  "notes": "Transit authority rules"
+                }
+              }
+            ],
+            "included": [
+              "hs-nyc-shelters",
+              "hs-nyc-platforms"
+            ],
+            "total_count": 2
+          },
+          "geo": {
+            "allowed": [
+              {
+                "type": "region",
+                "values": [
+                  "US-NY"
+                ]
+              }
+            ]
+          },
+          "daypart": {
+            "allowed": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri"
+                ],
+                "start": "06:00",
+                "end": "22:00"
+              },
+              {
+                "days": [
+                  "sat",
+                  "sun"
+                ],
+                "start": "08:00",
+                "end": "22:00"
+              }
+            ]
+          },
+          "formats": {
+            "available": [
+              "dooh/9x16-15s"
+            ],
+            "included": [
+              "dooh/9x16-15s"
+            ]
+          },
+          "specs": [
+            {
+              "format": "dooh/9x16-15s",
+              "registry_version": "2026.1",
+              "tighten": {
+                "width": 1080,
+                "height": 1920
+              }
+            }
+          ],
+          "creative_delivery": {
+            "method": "upload",
+            "due": {
+              "before": "flight_start",
+              "by": "P5D",
+              "business_days": true
+            },
+            "review": {
+              "sla": "P3D",
+              "revisions_allowed": 1
+            }
+          },
+          "pricing": [
+            {
+              "pricing_id": "cpm",
+              "cost_method": "CPM",
+              "gross_rate": 18.0,
+              "currency": "USD",
+              "agency_commission": 0.15,
+              "min_rate": 15.0
+            }
+          ],
+          "commitment": {
+            "bounds": [
+              {
+                "unit": "spend",
+                "min": 8000,
+                "max": 90000
+              }
+            ]
+          },
+          "flight": {
+            "allowed": {
+              "start": "2026-10-01T00:00:00-05:00",
+              "end": "2027-03-01T00:00:00-05:00"
+            }
+          },
+          "guarantee": {
+            "delivery_type": "guaranteed",
+            "evaluation_period": "flight",
+            "makegood": {
+              "window": "P30D",
+              "type": "added_time"
+            }
+          },
+          "measurement": {
+            "available": [
+              {
+                "id": "seller",
+                "measured_by": "seller",
+                "final_after": "P7D"
+              },
+              {
+                "id": "geopath",
+                "measured_by": "geopath.org",
+                "final_after": "P30D"
+              }
+            ],
+            "included": [
+              "seller",
+              "geopath"
+            ],
+            "invoiced_on": "geopath"
+          },
+          "cancellation_policy": {
+            "available": [
+              {
+                "id": "14d",
+                "notice_duration": "P14D",
+                "max_share": 1.0,
+                "fees": [
+                  {
+                    "calculation": "none"
+                  }
+                ],
+                "notice_reference": "flight"
+              }
+            ],
+            "included": [
+              "14d"
+            ]
+          },
+          "preemption": {
+            "reasons": [
+              "exclusivity"
+            ],
+            "notice_duration": "P14D"
+          },
+          "transaction_mechanism": {
+            "available": [
+              "direct_io"
+            ],
+            "included": [
+              "direct_io"
+            ],
+            "max_select": 1
+          },
+          "reporting": {
+            "available": [
+              {
+                "id": "proof",
+                "report_type": "proof_of_performance",
+                "cadence": "weekly",
+                "evidence": [
+                  "play_log",
+                  "display_capture"
+                ]
+              },
+              {
+                "id": "final",
+                "report_type": "close_out"
+              }
+            ],
+            "included": [
+              "proof",
+              "final"
+            ]
+          },
+          "billing": {
+            "invoice_period": "month",
+            "over_delivery": "not_billable"
+          },
+          "ooh": {
+            "allocation": "all",
+            "shareoftime": 0.25,
+            "sov_basis": "loop",
+            "slots_per_loop": 1,
+            "delivery_counting": {
+              "play_tolerance_ms": 500,
+              "partial_play_credit": false
+            },
+            "serving_mode": "scheduled"
+          },
+          "inventory_refs": [
+            "au-city-screens"
+          ],
+          "capacity_units": 2500000
+        }
+      ]
+    }
+  ],
+  "issue": [
+    {
+      "template": "markets",
+      "audiences": [
+        {
+          "kind": "buyer",
+          "id": "buyer_alpha", "advertiser": "volt-motors"
+        },
+        {
+          "kind": "route",
+          "id": "route_pubmatic"
+        }
+      ]
+    },
+    {
+      "template": "markets",
+      "audiences": [
+        {
+          "kind": "buyer",
+          "id": "buyer_brightline",
+          "advertiser": "peak-hydration"
+        }
+      ],
+      "line_item_ids": [
+        "hs-ctv"
+      ]
+    },
+    {
+      "template": "audio",
+      "audiences": [
+        {
+          "kind": "buyer",
+          "id": "buyer_brightline",
+          "advertiser": "peak-hydration"
+        },
+        {
+          "kind": "buyer",
+          "id": "buyer_alpha",
+          "advertiser": "volt-motors"
+        }
+      ]
+    },
+    {
+      "template": "screens",
+      "audiences": [
+        {
+          "kind": "buyer",
+          "id": "buyer_alpha",
+          "advertiser": "northwind-bank"
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "buyer": "buyer_brightline",
+      "template": "markets",
+      "action": "hold",
+      "hold": {
+        "amount": 60000,
+        "line_item_ids": [
+          "hs-ctv"
+        ],
+        "selections": {
+          "hs-ctv": {
+            "formats": [
+              "ctv/15s"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "buyer": "buyer_brightline",
+      "template": "markets",
+      "action": "counter",
+      "counter": {
+        "metrics": [
+          {
+            "line_item_id": "hs-ctv",
+            "metric": "completion_rate",
+            "value": 0.98
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "buyer_alpha",
+      "template": "markets",
+      "action": "counter",
+      "counter": {
+        "asks": [
+          {
+            "line_item_id": "hs-display",
+            "gross_rate": 20.5
+          }
+        ],
+        "materials_due": [
+          {
+            "line_item_id": "hs-display",
+            "materials_due": "2026-11-28"
+          }
+        ]
+      }
+    },
+    {
+      "buyer": "buyer_alpha",
+      "template": "markets",
+      "action": "accept",
+      "acting_for": "volt-motors",
+      "commitment": {
+        "basis": "spend",
+        "amount": 180000,
+        "currency": "USD",
+        "flight_start": "2026-11-02",
+        "flight_end": "2026-12-20",
+        "idempotency_key": "seed-alpha-markets-0001",
+        "line_item_ids": [
+          "hs-display",
+          "hs-video",
+          "hs-brand-lift"
+        ],
+        "allocation": {
+          "hs-display": 120000,
+          "hs-video": 60000
+        },
+        "selections": {
+          "hs-display": {
+            "audiences": [
+              "hs:investors",
+              "hs:retirement-planners"
+            ],
+            "activation_route": [
+              "clean_room"
+            ],
+            "properties": [
+              "hs-web",
+              "hs-markets-daily"
+            ]
+          }
+        },
+        "settings": {
+          "hs-display": {
+            "geo": {
+              "include": [
+                {
+                  "type": "region",
+                  "values": [
+                    "US-NY",
+                    "US-CA"
+                  ]
+                }
+              ]
+            },
+            "frequency_cap": {
+              "count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "buyer": "buyer_alpha",
+      "template": "markets",
+      "action": "supply",
+      "acting_for": "volt-motors",
+      "supply": {
+        "lines": {
+          "hs-display": {
+            "assets": [
+              {
+                "asset_id": "volt-300x250-v1",
+                "format_ref": "display/300x250",
+                "url_or_tag": "https://cdn.volt.example/q4/300x250.html",
+                "mime_type": "text/html",
+                "width": 300,
+                "height": 250,
+                "file_size_kb": 96,
+                "landing_domain": "volt.example"
+              },
+              {
+                "asset_id": "volt-728x90-v1",
+                "format_ref": "display/728x90",
+                "url_or_tag": "https://cdn.volt.example/q4/728x90.html",
+                "mime_type": "text/html",
+                "width": 728,
+                "height": 90,
+                "file_size_kb": 96,
+                "landing_domain": "volt.example"
+              }
+            ],
+            "segments": [
+              {
+                "id": "volt-crm-intenders",
+                "name": "CRM in-market intenders",
+                "size": 420000,
+                "provider": "liveramp"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "buyer": "buyer_alpha",
+      "template": "screens",
+      "action": "accept",
+      "acting_for": "northwind-bank",
+      "commitment": {
+        "basis": "spend",
+        "amount": 40000,
+        "currency": "USD",
+        "flight_start": "2026-12-01",
+        "flight_end": "2026-12-31",
+        "idempotency_key": "seed-alpha-screens-0001"
+      }
+    },
+    {
+      "buyer": "buyer_brightline",
+      "template": "audio",
+      "action": "decline",
+      "reason": "Outside this quarter's plan"
+    },
+    {
+      "buyer": "buyer_brightline",
+      "action": "request",
+      "acting_for": "peak-hydration",
+      "message": "CTV and podcast for a sports-drink launch in Texas, mid-December flight, around $90k. Family-safe content only.",
+      "context": {
+        "category": "beverages",
+        "markets": [
+          "US-TX"
+        ]
+      }
+    }
+  ],
+  "catalog": [
+    {
+      "collection": "audiences",
+      "entries": [
+        {
+          "id": "hs:investors",
+          "name": "Active investors",
+          "provenance": "first_party",
+          "addressable_scale": 3900000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "538"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41001"
+          }
+        },
+        {
+          "id": "hs:smb-owners",
+          "name": "Small-business owners",
+          "provenance": "modeled",
+          "addressable_scale": 2600000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "276"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41002"
+          }
+        },
+        {
+          "id": "hs:cfo",
+          "name": "Finance leaders",
+          "provenance": "first_party",
+          "addressable_scale": 610000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "270"
+          }
+        },
+        {
+          "id": "hs:high-net-worth",
+          "name": "High-net-worth households",
+          "provenance": "third_party",
+          "addressable_scale": 1350000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "196"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41004"
+          }
+        },
+        {
+          "id": "hs:retirement-planners",
+          "name": "Retirement planners",
+          "provenance": "first_party",
+          "addressable_scale": 3100000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "540"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41005"
+          }
+        },
+        {
+          "id": "hs:founders",
+          "name": "Startup founders",
+          "provenance": "modeled",
+          "addressable_scale": 480000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "277"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41006"
+          }
+        }
+      ],
+      "pricing": {
+        "hs:smb-owners": {
+          "delta_cpm": 3.0
+        },
+        "hs:cfo": {
+          "delta_cpm": 6.5
+        }
+      }
+    },
+    {
+      "collection": "audiences",
+      "entries": [
+        {
+          "id": "hs:investors",
+          "name": "Active investors",
+          "provenance": "first_party",
+          "addressable_scale": 4200000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "538"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41001"
+          }
+        },
+        {
+          "id": "hs:smb-owners",
+          "name": "Small-business owners",
+          "provenance": "modeled",
+          "addressable_scale": 2600000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "276"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41002"
+          }
+        },
+        {
+          "id": "hs:cfo",
+          "name": "Finance leaders",
+          "provenance": "first_party",
+          "addressable_scale": 610000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "270"
+          }
+        },
+        {
+          "id": "hs:high-net-worth",
+          "name": "High-net-worth households",
+          "provenance": "third_party",
+          "addressable_scale": 1350000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "196"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41004"
+          }
+        },
+        {
+          "id": "hs:retirement-planners",
+          "name": "Retirement planners",
+          "provenance": "first_party",
+          "addressable_scale": 3100000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "540"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41005"
+          }
+        },
+        {
+          "id": "hs:founders",
+          "name": "Startup founders",
+          "provenance": "modeled",
+          "addressable_scale": 480000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "277"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41006"
+          }
+        },
+        {
+          "id": "hs:marketing-leads",
+          "name": "Marketing decision-makers",
+          "provenance": "first_party",
+          "addressable_scale": 720000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "274"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41007"
+          }
+        },
+        {
+          "id": "hs:home-buyers",
+          "name": "Home buyers and sellers",
+          "provenance": "third_party",
+          "addressable_scale": 1900000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "591"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41008"
+          }
+        },
+        {
+          "id": "hs:earnings-readers",
+          "name": "Earnings-season readers",
+          "provenance": "first_party",
+          "addressable_scale": 2250000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "538"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41009"
+          }
+        },
+        {
+          "id": "hs:logistics",
+          "name": "Logistics and supply chain",
+          "provenance": "modeled",
+          "addressable_scale": 540000,
+          "taxonomy_ref": {
+            "taxonomy": "iab-audience",
+            "version": "1.1",
+            "id": "273"
+          },
+          "activation": {
+            "route": "ad_server",
+            "ref": "gam-aud-41010"
+          }
+        }
+      ],
+      "pricing": {
+        "hs:smb-owners": {
+          "delta_cpm": 3.0
+        },
+        "hs:cfo": {
+          "delta_cpm": 6.5
+        },
+        "hs:high-net-worth": {
+          "delta_cpm": 7.0
+        },
+        "hs:retirement-planners": {
+          "delta_cpm": 2.5
+        },
+        "hs:founders": {
+          "delta_cpm": 5.0
+        },
+        "hs:marketing-leads": {
+          "delta_cpm": 4.5
+        },
+        "hs:home-buyers": {
+          "delta_cpm": 3.5
+        },
+        "hs:earnings-readers": {
+          "delta_cpm": 2.0
+        },
+        "hs:logistics": {
+          "delta_cpm": 4.0
+        }
+      }
+    },
+    {
+      "collection": "properties",
+      "entries": [
+        {
+          "id": "hs-web",
+          "name": "Harbor Street",
+          "seller_relationship": "owner",
+          "child_audience": "general",
+          "ids": [
+            {
+              "type": "domain",
+              "value": "harborstreet.example"
+            }
+          ],
+          "content_languages": [
+            "en-US"
+          ],
+          "content_categories": [
+            {
+              "taxonomy": "iab-content",
+              "version": "3.1",
+              "id": "52"
+            },
+            {
+              "taxonomy": "iab-content",
+              "version": "3.1",
+              "id": "391"
+            }
+          ],
+          "ad_policy": {
+            "prohibited_categories": [
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1425"
+              },
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1361"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hs-markets-daily",
+          "name": "Markets Daily",
+          "seller_relationship": "owner",
+          "child_audience": "general",
+          "ids": [
+            {
+              "type": "domain",
+              "value": "marketsdaily.example"
+            }
+          ],
+          "content_languages": [
+            "en-US"
+          ],
+          "content_categories": [
+            {
+              "taxonomy": "iab-content",
+              "version": "3.1",
+              "id": "410"
+            }
+          ],
+          "ad_policy": {
+            "prohibited_categories": [
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1425"
+              },
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1361"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hs-small-business",
+          "name": "Small Business Desk",
+          "seller_relationship": "owner",
+          "child_audience": "general",
+          "ids": [
+            {
+              "type": "domain",
+              "value": "smallbusinessdesk.example"
+            }
+          ],
+          "content_languages": [
+            "en-US"
+          ],
+          "content_categories": [
+            {
+              "taxonomy": "iab-content",
+              "version": "3.1",
+              "id": "53"
+            }
+          ],
+          "ad_policy": {
+            "prohibited_categories": [
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1425"
+              },
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1361"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hs-personal-finance",
+          "name": "The Savings Page",
+          "seller_relationship": "owner",
+          "child_audience": "general",
+          "ids": [
+            {
+              "type": "domain",
+              "value": "savingspage.example"
+            }
+          ],
+          "content_languages": [
+            "en-US"
+          ],
+          "content_categories": [
+            {
+              "taxonomy": "iab-content",
+              "version": "3.1",
+              "id": "391"
+            }
+          ],
+          "ad_policy": {
+            "prohibited_categories": [
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1425"
+              },
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1361"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hs-property",
+          "name": "Property Street",
+          "seller_relationship": "owner",
+          "child_audience": "general",
+          "ids": [
+            {
+              "type": "domain",
+              "value": "propertystreet.example"
+            }
+          ],
+          "content_languages": [
+            "en-US"
+          ],
+          "content_categories": [
+            {
+              "taxonomy": "iab-content",
+              "version": "3.1",
+              "id": "441"
+            }
+          ],
+          "ad_policy": {
+            "prohibited_categories": [
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1425"
+              },
+              {
+                "taxonomy": "iab-ad-product",
+                "version": "2.0",
+                "id": "1361"
+              }
+            ]
+          }
+        }
+      ],
+      "pricing": {
+        "hs-markets-daily": {
+          "delta_cpm": 2.0
+        },
+        "hs-property": {
+          "delta_cpm": 1.0
+        }
+      }
+    }
+  ],
+  "audience_map": {
+    "hs:cfo": {
+      "route": "bidstream",
+      "ref": "iab-aud-1.1:612",
+      "name": "Finance leaders"
+    }
+  }
+}

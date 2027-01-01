@@ -1,0 +1,187 @@
+{
+  "name": "proposal-store",
+  "instructions": "Tools for buying from this publisher's Proposal Store (IAB Tech Lab OpenProposal). You see only the proposals your Buyer Passport allows.\nTypical flow: find_proposals, get_proposal for detail, quote a composition, then accept, counter or decline. If the price is held back, `ext.price_access` says so and ask_for_price asks for it. Picks from a catalog go through select before you accept. Prices are set by the publisher; a counter is answered with a new version or a final no. When someone is signed in as themselves, accept, change_order and a yes to answer_change come back as needs_approval with a link: only that person, or a colleague who may approve, can open it and agree. Never open it for them, and never ask for a sign-in code. A booking may wait for the publisher's approval; proposal_status shows it, with deal ids and delivery. Creative goes in with supply_creative after booking. change_order asks to change or cancel a booked order; report_problem tells the publisher something is wrong with it.",
+  "tools": {
+    "find_proposals": {
+      "annotations": "read",
+      "description": "Proposals issued to you, in the OpenProposal Summary Representation. category: the advertiser's category, so proposals not suitable for it are left out. Context is not stored by the publisher.",
+      "params": {
+        "channels": "Only proposals with a line in one of these channels, e.g. [\"ctv\", \"video\"]",
+        "category": "The advertiser's category, e.g. \"automotive\"",
+        "context": "Anything else about the campaign the publisher may use to filter"
+      }
+    },
+    "get_proposal": {
+      "annotations": "read",
+      "description": "The full proposal: every line, its options and their prices, terms, availability and holds. With a Buyer Passport, the id can be a marketplace listing's: you get your own copy, at your own rates. Use the proposal_id it returns from then on.",
+      "params": { "proposal_id": "The proposal's id, e.g. \"prop_08b3ecdf03d4752e\"" }
+    },
+    "search_catalog": {
+      "annotations": "read",
+      "description": "Search the catalog a line's options come from, when the line has available_from. Returns entries with their ids and prices; pick them by id in selections.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "line_item_id": "The line",
+        "field": "The field with available_from: audiences or properties",
+        "q": "Words in an entry's name or id",
+        "taxonomy_id": "Only entries in this IAB taxonomy id",
+        "provenance": "Only entries from this source, e.g. first_party",
+        "min_scale": "Only entries that reach at least this many"
+      }
+    },
+    "quote": {
+      "annotations": "read",
+      "description": "Price a composition without committing. Nothing is reserved; accept the same choices to book them.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "amount": "Total budget in the proposal's currency",
+        "line_item_ids": "Only these lines; every core line when left out. Add-ons (lines named in sold_as.unlocks[].add_ons) come only when named and their unlock is met; under sold_as.mode whole, include every core line",
+        "selections": "Options per line id, e.g. {\"disp\": {\"audiences\": [\"nc:hnw\"]}}",
+        "settings": "Values per line id for the fields a buyer sets within bounds, e.g. {\"disp\": {\"geo\": [\"US\"]}}"
+      }
+    },
+    "ask_for_price": {
+      "annotations": "write",
+      "description": "See a price the publisher holds back (`ext.price_access` on the proposal). Give your client's real dates and budget: ask the person you work for if you don't know them, and never make them up. With `how: unlock` the price of every line that fits those dates and that budget comes back at once; `lines` names any that don't. With `how: ask` the publisher decides; look at the proposal again later, or list_requests for its answer.",
+      "params": {
+        "proposal_id": "The proposal whose price is held back",
+        "flight_start": "First day of the campaign, YYYY-MM-DD",
+        "flight_end": "Last day of the campaign, YYYY-MM-DD",
+        "budget": "What your client plans to spend, in the proposal's currency",
+        "note": "Anything the publisher should know"
+      }
+    },
+    "select": {
+      "annotations": "write",
+      "description": "Have the entries you picked from a catalog written out in full, as the proposal's next version. Returns that version: check it, then accept with the same selections. Nothing is reserved.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "selections": "Catalog entries picked per line id, e.g. {\"disp\": {\"audiences\": [\"nc:hnw\"]}}"
+      }
+    },
+    "hold": {
+      "annotations": "write",
+      "description": "Hold the inventory a composition needs while you decide. Holds expire; accepting converts them.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "amount": "Total budget in the proposal's currency",
+        "line_item_ids": "Only these lines; every core line when left out. Add-ons (lines named in sold_as.unlocks[].add_ons) come only when named and their unlock is met; under sold_as.mode whole, include every core line",
+        "selections": "Options per line id, e.g. {\"disp\": {\"audiences\": [\"nc:hnw\"]}}",
+        "settings": "Values per line id for the fields a buyer sets within bounds, e.g. {\"disp\": {\"geo\": [\"US\"]}}"
+      }
+    },
+    "release_hold": {
+      "annotations": "write",
+      "description": "Release your holds on a proposal.",
+      "params": { "proposal_id": "The proposal's id" }
+    },
+    "accept": {
+      "annotations": "final",
+      "description": "Commit spend and book the deal. amount is the total budget in the proposal's currency; flight dates are YYYY-MM-DD. Retrying the same commitment books once. The booking may wait for the publisher's approval. If the answer is needs_approval, nothing is booked yet: give the person the approve_at link and do not open it yourself.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "amount": "Total budget in the proposal's currency",
+        "flight_start": "First day of the campaign, YYYY-MM-DD",
+        "flight_end": "Last day of the campaign, YYYY-MM-DD",
+        "line_item_ids": "Only these lines; every core line when left out. Add-ons (lines named in sold_as.unlocks[].add_ons) come only when named and their unlock is met; under sold_as.mode whole, include every core line",
+        "selections": "Options per line id, e.g. {\"disp\": {\"audiences\": [\"nc:hnw\"]}}",
+        "settings": "Values per line id for the fields a buyer sets within bounds, e.g. {\"disp\": {\"geo\": [\"US\"]}}",
+        "category": "The advertiser's category, checked against the publisher's policy",
+        "idempotency_key": "Optional. The same key books once; when left out, one is made from the commitment itself",
+        "version": "The proposal version you read, from get_proposal. If the publisher has revised it since, the commit is refused as stale_version"
+      }
+    },
+    "counter": {
+      "annotations": "write",
+      "description": "Counter with rates per line id ({\"disp\": 17.5}), committed metrics per line ({\"disp\": {\"viewable_rate\": 0.7}}) or later materials dates ({\"disp\": \"2026-11-28\"}). The publisher answers with a new version or a final no. On a proposal made for your request, a person may answer later: see list_requests.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "rates": "Rate you ask for, per line id",
+        "note": "A note for the publisher",
+        "metrics": "Committed metrics you ask for, per line id",
+        "materials_due": "Later creative deadline you ask for, per line id"
+      }
+    },
+    "decline": {
+      "annotations": "final",
+      "description": "Decline a proposal. Final for this version.",
+      "params": { "proposal_id": "The proposal's id", "reason": "Why, for the publisher" }
+    },
+    "proposal_status": {
+      "annotations": "read",
+      "description": "Where a proposal and its booking stand: state, deal ids per line, holds, delivery, creative review and reported problems. On the booking, allowed says what you may ask to change now: instant applies at once, seller waits for the publisher.",
+      "params": { "proposal_id": "The proposal's id" }
+    },
+    "change_order": {
+      "annotations": "final",
+      "description": "Ask to change or cancel an order that is booked: its dates, a line's units or rate, or extra units for under-delivery. The publisher approves most changes; proposal_status shows the answer under changes. A cancelled order still owes what it delivered.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "flight_start": "New first day, YYYY-MM-DD. Not once the order has started",
+        "flight_end": "New last day, YYYY-MM-DD",
+        "units": "{line_item_id: new total units}",
+        "rates": "{line_item_id: new rate}",
+        "makegood": "{line_item_id: units to add at no charge}",
+        "cancel": "true to cancel the whole order; send nothing else but a reason",
+        "reason": "Why, for the publisher"
+      }
+    },
+    "answer_change": {
+      "annotations": "final",
+      "description": "Answer a change the publisher asked for on a booked order, or take back one you asked for. proposal_status shows it under changes, waiting, with the terms before and after. Yes applies it to the order; no leaves the order as it is.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "change_id": "The change's id, from proposal_status",
+        "approve": "true to agree, false to decline or take back your own",
+        "note": "With false: why, for the publisher"
+      }
+    },
+    "report_problem": {
+      "annotations": "write",
+      "description": "Tell the publisher something is wrong on a booked order. The order keeps running. proposal_status shows under problems when it was seen and what was done.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "category": "malicious_creative, wrong_creative, brand_safety, tracking, delivery or other",
+        "description": "What you see, in plain words",
+        "severity": "critical or warning",
+        "line_item_id": "The line it is on, if it is one line"
+      }
+    },
+    "supply_creative": {
+      "annotations": "write",
+      "description": "Send creative for a booked line. It goes to the publisher's review, then to the ad server.",
+      "params": {
+        "proposal_id": "The proposal's id",
+        "line_item_id": "The booked line",
+        "assets": "[{\"format_ref\": \"display/300x250\", \"url_or_tag\": \"https://...\", \"asset_id\": \"optional, to reuse\"}]"
+      }
+    },
+    "request_custom_proposal": {
+      "annotations": "write",
+      "description": "Ask this publisher for a custom proposal, in plain words plus optional context (budget, flight, channels, category). The publisher may ask a question first: check list_requests for its answer.",
+      "params": {
+        "message": "What you need, in plain words",
+        "context": "Structured detail, e.g. {\"budget\": 80000, \"channels\": [\"ctv\"]}"
+      }
+    },
+    "list_requests": {
+      "annotations": "read",
+      "description": "Your custom requests to this publisher: the conversation on each, the proposal issued for it, and whether it waits on you (waiting_on: buyer).",
+      "params": {}
+    },
+    "reply_to_request": {
+      "annotations": "write",
+      "description": "Answer the publisher's question on a request, or ask in plain words for a change to the proposal it sent. To accept, use accept on the proposal.",
+      "params": {
+        "request_id": "The request's id",
+        "message": "Your answer, or what to change",
+        "client": "The client this is for, by domain, if the publisher asked and your passport names none"
+      }
+    },
+    "withdraw_request": {
+      "annotations": "final",
+      "description": "Walk away from a request, and from the proposal sent for it. Final.",
+      "params": { "request_id": "The request's id", "reason": "Why, for the publisher" }
+    }
+  }
+}

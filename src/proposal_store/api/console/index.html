@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposal Store</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23DD3333'/%3E%3Cpath d='M9 22V10h7.5a4 4 0 0 1 0 8H9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="console/assets/styles/tokens.css">
+<link rel="stylesheet" href="console/assets/styles/app.css">
+</head>
+<body>
+<header class="gh">
+  <div class="wrap gh-in">
+    <a class="brand" href="#proposals" aria-label="Proposal Store home">
+      <img class="logo-light" src="console/assets/iab-techlab-logo.png" alt="IAB Tech Lab">
+      <img class="logo-dark" src="console/assets/iab-techlab-logo-dark.png" alt="IAB Tech Lab">
+      <b>Proposal Store</b>
+    </a>
+    <nav aria-label="Main" id="nav"></nav>
+    <div class="acts">
+      <span class="seller" id="seller"></span>
+      <a class="icon-btn" id="settingsBtn" href="#connections" aria-label="Settings" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme"></button>
+      <button class="icon-btn" id="keyBtn" aria-label="Change operator key" title="Operator key">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="wrap"><nav class="tabs" aria-label="Section" id="subnav"></nav></div>
+<main id="main" aria-busy="true"><div class="loader" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div></main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="console/assets/js/app.js"></script>
+</body>
+</html>

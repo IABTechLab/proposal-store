@@ -1,0 +1,20 @@
+/* Proposal Store console. IAB Tech Lab brand: red #DD3333 on navy #111125. Light by default. */
+:root{
+  --brand:#DD3333;--brand-strong:#C42828;--brand-soft:#FCEBEB;--on-brand:#fff;
+  --navy:#111125;--ink:#111125;--ink-2:#3A3A52;--muted:#6B6B80;
+  --bg:#FFFFFF;--bg-2:#F7F7FA;--surface:#FFFFFF;--surface-2:#F1F1F5;
+  --line:#E7E7EE;--line-strong:#D3D3DE;
+  --ok:#15803D;--ok-soft:#E7F6EC;--warn:#B45309;--warn-soft:#FDF2E2;--info:#1D4ED8;--info-soft:#E8EEFD;--bad:#B91C1C;--bad-soft:#FDECEC;
+  --c-display:#2563EB;--c-video:#7C3AED;--c-ctv:#111125;--c-audio:#0F766E;--c-service:#475569;--c-native:#DB2777;--c-ooh:#D97706;--c-linear_tv:#4338CA;--c-print:#57534E;
+  --shadow:0 1px 2px rgba(17,17,37,.05),0 4px 14px rgba(17,17,37,.06);
+  --shadow-lg:0 2px 6px rgba(17,17,37,.06),0 24px 56px rgba(17,17,37,.16);
+  --f:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --r:14px;--hh:60px;color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --brand:#F05252;--brand-strong:#F26464;--brand-soft:#3A1518;--on-brand:#fff;
+  --ink:#EEEEF5;--ink-2:#C8C8D6;--muted:#9696AA;
+  --bg:#0C0C18;--bg-2:#11111F;--surface:#151526;--surface-2:#1C1C30;--line:#25253A;--line-strong:#33334C;
+  --ok:#4ADE80;--ok-soft:#10261A;--warn:#FBBF24;--warn-soft:#2B2110;--info:#93B4FF;--info-soft:#141E3A;--bad:#F87171;--bad-soft:#2E1215;
+  --c-ctv:#C8C8D6;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);--shadow-lg:0 24px 56px rgba(0,0,0,.55);color-scheme:dark;
+}

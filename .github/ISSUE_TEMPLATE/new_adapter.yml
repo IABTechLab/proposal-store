@@ -1,0 +1,32 @@
+name: New adapter, module or agent
+description: Propose an execution adapter, demand adapter, module or agent for the store.
+labels: [adapter]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What it is
+      options: [Execution adapter (ad server, OMS, OOH, linear), Demand adapter (SSP, DSP, curator), Module (pricing, audiences, creative, ...), Agent]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: The system it connects to
+      description: For example an ad server, an SSP's deals API or a measurement vendor.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does in the store
+      description: Which steps it takes part in (sourcing inventory, booking, trafficking, pricing, ...).
+    validations:
+      required: true
+  - type: checkboxes
+    id: plan
+    attributes:
+      label: Plan
+      options:
+        - label: Passes `proposal-store conformance` for its kind (see CONFORMANCE.md)
+        - label: Has a sandbox mode, so it can be tested without the real system

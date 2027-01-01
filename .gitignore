@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-wal
+*.db-shm
+.demo-keys/
+demo-stores.json
+.env
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+
+# Service account keys (e.g. a GAM key file) never go in the repo
+gam.json
+*service-account*.json

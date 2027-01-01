@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in the store or console doesn't work as it should.
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [Proposal Store, Console, Adapter or module, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The requests or steps, with any output. Leave out keys and credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
